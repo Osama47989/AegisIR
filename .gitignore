@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.db
+evidence_store/
+reports/
+*.log
+evidence_store_v1/
+!samples/authentication.log
