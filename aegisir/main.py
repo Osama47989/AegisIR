@@ -5,13 +5,14 @@ from pathlib import Path
 from aegisir.evidence.collector import collect_evidence
 from aegisir.forensics.analyzer import analyze_evidence
 from aegisir.timeline.reconstruction import reconstruct_incident
+from aegisir.intelligence.enrichment import IntelligenceEngine
 
 
 def main():
 
     print("=" * 65)
     print("AegisIR - Incident Response & Digital Forensics")
-    print("Version: 0.3.0")
+    print("Version: 0.4.0")
     print("=" * 65)
 
     evidence = collect_evidence(
@@ -32,6 +33,14 @@ def main():
     analysis = analyze_evidence(metadata_path)
 
     incident = reconstruct_incident(analysis)
+
+    intelligence_engine = IntelligenceEngine(
+        online_enabled=False
+    )
+
+    intelligence = intelligence_engine.enrich_indicators(
+        analysis["indicators"]
+    )
 
     print("\n--- FORENSIC ANALYSIS ---")
     print(f"Total events: {analysis['total_events']}")
@@ -57,12 +66,20 @@ def main():
             f"{finding['title']}"
         )
 
+    print("\n--- THREAT INTELLIGENCE ---")
+
+    for result in intelligence:
+
+        print(
+            f"{result['indicator']} | "
+            f"{result['reputation']} | "
+            f"Risk: {result['risk_score']} | "
+            f"Source: {result['source']}"
+        )
+
     print("\n--- INVESTIGATION SUMMARY ---")
 
-    print(
-        f"Total findings: "
-        f"{incident['total_findings']}"
-    )
+    print(f"Total findings: {incident['total_findings']}")
 
     print(
         f"Observed time span: "
@@ -85,7 +102,8 @@ def main():
 
     report = {
         "forensic_analysis": analysis,
-        "incident_reconstruction": incident
+        "incident_reconstruction": incident,
+        "threat_intelligence": intelligence
     }
 
     report_path.write_text(
@@ -94,7 +112,8 @@ def main():
     )
 
     print(f"\n[+] Report saved: {report_path}")
-    print("[+] Incident reconstruction completed")
+    print("[+] Threat intelligence enrichment completed")
+    print("[+] Incident investigation completed")
 
 
 if __name__ == "__main__":
