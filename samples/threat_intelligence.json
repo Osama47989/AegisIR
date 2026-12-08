@@ -1,0 +1,31 @@
+{
+    "192.0.2.105": {
+        "type": "ip",
+        "reputation": "MALICIOUS",
+        "risk_score": 90,
+        "tags": [
+            "brute-force",
+            "credential-attack"
+        ],
+        "source": "Simulated Threat Intelligence Feed"
+    },
+    "198.51.100.20": {
+        "type": "ip",
+        "reputation": "SUSPICIOUS",
+        "risk_score": 65,
+        "tags": [
+            "reconnaissance"
+        ],
+        "source": "Simulated Threat Intelligence Feed"
+    },
+    "malicious.example": {
+        "type": "domain",
+        "reputation": "MALICIOUS",
+        "risk_score": 95,
+        "tags": [
+            "phishing",
+            "malware"
+        ],
+        "source": "Simulated Threat Intelligence Feed"
+    }
+}
