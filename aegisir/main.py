@@ -6,14 +6,17 @@ from aegisir.evidence.collector import collect_evidence
 from aegisir.forensics.analyzer import analyze_evidence
 from aegisir.timeline.reconstruction import reconstruct_incident
 from aegisir.intelligence.enrichment import IntelligenceEngine
+from aegisir.response.engine import investigate_response
 
 
 def main():
 
-    print("=" * 65)
+    print("=" * 70)
     print("AegisIR - Incident Response & Digital Forensics")
-    print("Version: 0.4.0")
-    print("=" * 65)
+    print("Version: 0.5.0")
+    print("=" * 70)
+
+    # Evidence Acquisition
 
     evidence = collect_evidence(
         source_path="samples/authentication.log",
@@ -30,21 +33,18 @@ def main():
         / "metadata.json"
     )
 
+    # Forensic Analysis
+
     analysis = analyze_evidence(metadata_path)
 
-    incident = reconstruct_incident(analysis)
-
-    intelligence_engine = IntelligenceEngine(
-        online_enabled=False
-    )
-
-    intelligence = intelligence_engine.enrich_indicators(
-        analysis["indicators"]
-    )
-
     print("\n--- FORENSIC ANALYSIS ---")
+
     print(f"Total events: {analysis['total_events']}")
     print(f"Rejected events: {analysis['rejected_events']}")
+
+    # Incident Reconstruction
+
+    incident = reconstruct_incident(analysis)
 
     print("\n--- INCIDENT TIMELINE ---")
 
@@ -56,6 +56,8 @@ def main():
             f"{event['event_type']}"
         )
 
+    # Correlated Findings
+
     print("\n--- CORRELATED FINDINGS ---")
 
     for finding in incident["findings"]:
@@ -65,6 +67,16 @@ def main():
             f"{finding['rule_id']} - "
             f"{finding['title']}"
         )
+
+    # Threat Intelligence
+
+    intelligence_engine = IntelligenceEngine(
+        online_enabled=False
+    )
+
+    intelligence = intelligence_engine.enrich_indicators(
+        analysis["indicators"]
+    )
 
     print("\n--- THREAT INTELLIGENCE ---")
 
@@ -76,6 +88,65 @@ def main():
             f"Risk: {result['risk_score']} | "
             f"Source: {result['source']}"
         )
+
+    # Incident Response
+
+    response = investigate_response(
+        incident,
+        intelligence
+    )
+
+    classification = response["classification"]
+    risk = response["risk_assessment"]
+
+    print("\n--- INCIDENT CLASSIFICATION ---")
+
+    print(f"Status: {classification['status']}")
+
+    for category in classification["categories"]:
+        print(f"  - {category}")
+
+    # Risk Assessment
+
+    print("\n--- RISK ASSESSMENT ---")
+
+    print(f"Risk Score: {risk['risk_score']}/100")
+    print(f"Severity: {risk['severity']}")
+
+    print(
+        f"Escalation Required: "
+        f"{risk['escalation_required']}"
+    )
+
+    # MITRE ATT&CK
+
+    print("\n--- MITRE ATT&CK MAPPING ---")
+
+    for mapping in response["mitre_attack"]:
+
+        print(
+            f"{mapping['technique_id']} | "
+            f"{mapping['technique_name']} | "
+            f"{mapping['tactic']} | "
+            f"{mapping['mapping_status']}"
+        )
+
+    # Response Recommendations
+
+    print("\n--- RESPONSE RECOMMENDATIONS ---")
+
+    for number, recommendation in enumerate(
+        response["recommendations"],
+        start=1
+    ):
+
+        print(
+            f"{number}. "
+            f"[{recommendation['phase']}] "
+            f"{recommendation['action']}"
+        )
+
+    # Investigation Summary
 
     print("\n--- INVESTIGATION SUMMARY ---")
 
@@ -92,6 +163,13 @@ def main():
 
         print(f"{severity}: {count}")
 
+    print(
+        f"Response Mode: "
+        f"{response['response_mode']}"
+    )
+
+    # Report Generation
+
     report_dir = Path("reports")
     report_dir.mkdir(exist_ok=True)
 
@@ -103,7 +181,8 @@ def main():
     report = {
         "forensic_analysis": analysis,
         "incident_reconstruction": incident,
-        "threat_intelligence": intelligence
+        "threat_intelligence": intelligence,
+        "incident_response": response
     }
 
     report_path.write_text(
@@ -112,8 +191,8 @@ def main():
     )
 
     print(f"\n[+] Report saved: {report_path}")
-    print("[+] Threat intelligence enrichment completed")
     print("[+] Incident investigation completed")
+    print("[+] Response recommendations generated")
 
 
 if __name__ == "__main__":
