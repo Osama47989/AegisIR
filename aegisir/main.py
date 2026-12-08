@@ -7,13 +7,14 @@ from aegisir.forensics.analyzer import analyze_evidence
 from aegisir.timeline.reconstruction import reconstruct_incident
 from aegisir.intelligence.enrichment import IntelligenceEngine
 from aegisir.response.engine import investigate_response
+from aegisir.reporting.pdf_report import generate_pdf_report
 
 
 def main():
 
     print("=" * 70)
     print("AegisIR - Incident Response & Digital Forensics")
-    print("Version: 0.5.0")
+    print("Version: 0.7.0")
     print("=" * 70)
 
     # Evidence Acquisition
@@ -104,6 +105,7 @@ def main():
     print(f"Status: {classification['status']}")
 
     for category in classification["categories"]:
+
         print(f"  - {category}")
 
     # Risk Assessment
@@ -171,12 +173,8 @@ def main():
     # Report Generation
 
     report_dir = Path("reports")
-    report_dir.mkdir(exist_ok=True)
 
-    report_path = (
-        report_dir
-        / f"{evidence.evidence_id}_incident.json"
-    )
+    report_dir.mkdir(exist_ok=True)
 
     report = {
         "forensic_analysis": analysis,
@@ -185,14 +183,34 @@ def main():
         "incident_response": response
     }
 
-    report_path.write_text(
+    json_path = (
+        report_dir
+        / f"{evidence.evidence_id}_incident.json"
+    )
+
+    json_path.write_text(
         json.dumps(report, indent=4),
         encoding="utf-8"
     )
 
-    print(f"\n[+] Report saved: {report_path}")
+    pdf_path = (
+        report_dir
+        / f"{evidence.evidence_id}_incident.pdf"
+    )
+
+    generate_pdf_report(
+        report,
+        pdf_path
+    )
+
+    print("\n--- REPORT GENERATION ---")
+
+    print(f"[+] JSON report: {json_path}")
+    print(f"[+] PDF report: {pdf_path}")
+
     print("[+] Incident investigation completed")
     print("[+] Response recommendations generated")
+    print("[+] Professional forensic report generated")
 
 
 if __name__ == "__main__":
