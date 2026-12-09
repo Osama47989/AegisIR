@@ -1,0 +1,50 @@
+services:
+
+  investigation:
+    image: aegisir:1.0.0
+    build: .
+
+    command:
+      - python
+      - -m
+      - aegisir.main
+
+    volumes:
+      - reports:/app/reports
+      - evidence:/app/evidence_store
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    healthcheck:
+      disable: true
+
+    restart: "no"
+
+  dashboard:
+    image: aegisir:1.0.0
+
+    ports:
+      - "127.0.0.1:8503:8501"
+
+    volumes:
+      - reports:/app/reports:ro
+
+    depends_on:
+      investigation:
+        condition: service_completed_successfully
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    restart: unless-stopped
+
+volumes:
+  reports:
+  evidence:
