@@ -1,15 +1,11 @@
 import shutil
 import uuid
-
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
-from aegisir.evidence.models import EvidenceRecord
 from aegisir.evidence.custody import record_custody
-from aegisir.forensics.hashing import (
-    calculate_sha256,
-    verify_integrity
-)
+from aegisir.evidence.models import EvidenceRecord
+from aegisir.forensics.hashing import calculate_sha256, verify_integrity
 
 
 def collect_evidence(
@@ -47,7 +43,7 @@ def collect_evidence(
         stored_path=str(destination),
         file_size=destination.stat().st_size,
         sha256=original_hash,
-        collected_at=datetime.now(timezone.utc),
+        collected_at=datetime.now(UTC),
         collected_by=collected_by,
         integrity_verified=verified
     )

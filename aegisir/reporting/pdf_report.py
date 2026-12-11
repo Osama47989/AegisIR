@@ -1,20 +1,12 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
-from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
-
-from reportlab.platypus import (
-    SimpleDocTemplate,
-    Paragraph,
-    Spacer,
-    Table,
-    TableStyle
-)
-
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 NAVY = colors.HexColor("#0F172A")
 BLUE = colors.HexColor("#2563EB")
@@ -161,7 +153,7 @@ def generate_pdf_report(report, output_path):
 
     paragraph(
         "Generated: "
-        + datetime.now(timezone.utc).isoformat()
+        + datetime.now(UTC).isoformat()
     )
 
     paragraph(

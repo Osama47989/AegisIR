@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 
 def build_timeline(events):
@@ -6,7 +6,7 @@ def build_timeline(events):
     sorted_events = sorted(
         events,
         key=lambda event: datetime.fromisoformat(
-            event["timestamp"].replace("Z", "+00:00")
+            event["timestamp"]
         )
     )
 
@@ -18,8 +18,8 @@ def build_timeline(events):
     ):
 
         current_time = datetime.fromisoformat(
-            event["timestamp"].replace("Z", "+00:00")
-        ).astimezone(timezone.utc)
+            event["timestamp"]
+        ).astimezone(UTC)
 
         elapsed = (
             (current_time - previous_time).total_seconds()

@@ -5,7 +5,7 @@ from datetime import datetime
 def event_time(event):
 
     return datetime.fromisoformat(
-        event["timestamp"].replace("Z", "+00:00")
+        event["timestamp"]
     )
 
 

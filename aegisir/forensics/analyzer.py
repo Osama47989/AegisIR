@@ -1,11 +1,10 @@
 from collections import Counter
-
-from aegisir.evidence.verifier import verify_evidence
-from aegisir.evidence.models import EvidenceRecord
-from aegisir.forensics.parser import parse_log
-from aegisir.forensics.ioc_extractor import extract_iocs
-
 from pathlib import Path
+
+from aegisir.evidence.models import EvidenceRecord
+from aegisir.evidence.verifier import verify_evidence
+from aegisir.forensics.ioc_extractor import extract_iocs
+from aegisir.forensics.parser import parse_log
 
 
 def analyze_evidence(metadata_path):

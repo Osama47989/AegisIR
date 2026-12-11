@@ -1,8 +1,8 @@
-from aegisir.response.mitre import map_findings
-from aegisir.response.risk import assess_risk
 from aegisir.response.classifier import classify_incident
-from aegisir.response.playbooks import generate_recommendations
 from aegisir.response.engine import investigate_response
+from aegisir.response.mitre import map_findings
+from aegisir.response.playbooks import generate_recommendations
+from aegisir.response.risk import assess_risk
 
 
 def sample_findings():

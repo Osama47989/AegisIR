@@ -1,12 +1,10 @@
 import re
 import uuid
-
 from datetime import datetime
-from pathlib import Path
 from ipaddress import ip_address
+from pathlib import Path
 
 from aegisir.forensics.models import ForensicEvent
-
 
 LOG_PATTERN = re.compile(
     r"^(\S+)\s+([A-Z_]+)(?:\s+(.*))?$"
@@ -48,7 +46,7 @@ def parse_log(file_path, evidence_id):
             )
 
             event_time = datetime.fromisoformat(
-                timestamp.replace("Z", "+00:00")
+                timestamp
             )
 
             if event_time.tzinfo is None:

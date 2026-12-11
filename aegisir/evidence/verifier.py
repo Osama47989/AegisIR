@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from aegisir.evidence.models import EvidenceRecord
 from aegisir.evidence.custody import verify_custody_chain
+from aegisir.evidence.models import EvidenceRecord
 from aegisir.forensics.hashing import verify_integrity
 
 

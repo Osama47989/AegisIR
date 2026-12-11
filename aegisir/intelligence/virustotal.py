@@ -1,10 +1,9 @@
 import os
-import requests
-
-from dotenv import load_dotenv
-from urllib.parse import quote
 from ipaddress import ip_address
+from urllib.parse import quote
 
+import requests
+from dotenv import load_dotenv
 
 load_dotenv()
 

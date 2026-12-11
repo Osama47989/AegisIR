@@ -1,6 +1,6 @@
-from aegisir.intelligence.offline import OfflineIntelligence
 from aegisir.intelligence.cache import IntelligenceCache
 from aegisir.intelligence.enrichment import IntelligenceEngine
+from aegisir.intelligence.offline import OfflineIntelligence
 from aegisir.intelligence.virustotal import VirusTotalClient
 
 

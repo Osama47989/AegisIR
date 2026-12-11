@@ -1,11 +1,11 @@
-import pytest
-
 from pathlib import Path
 
+import pytest
+
 from aegisir.evidence.collector import collect_evidence
-from aegisir.forensics.parser import parse_log
-from aegisir.forensics.ioc_extractor import extract_iocs
 from aegisir.forensics.analyzer import analyze_evidence
+from aegisir.forensics.ioc_extractor import extract_iocs
+from aegisir.forensics.parser import parse_log
 
 
 def test_valid_log(tmp_path):

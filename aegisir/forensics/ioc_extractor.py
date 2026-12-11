@@ -1,6 +1,5 @@
 import re
 
-
 HASH_PATTERN = re.compile(
     r"\b(?:[a-fA-F0-9]{64}|"
     r"[a-fA-F0-9]{40}|"

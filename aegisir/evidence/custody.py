@@ -1,9 +1,7 @@
 import hashlib
 import json
-
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-
 
 GENESIS_HASH = "0" * 64
 
@@ -83,7 +81,7 @@ def record_custody(
         "evidence_id": evidence_id,
         "action": action,
         "performed_by": performed_by,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "details": details,
         "previous_hash": previous_hash
     }

@@ -1,8 +1,8 @@
 from pathlib import Path
 
 from aegisir.evidence.collector import collect_evidence
-from aegisir.evidence.verifier import verify_evidence
 from aegisir.evidence.custody import verify_custody_chain
+from aegisir.evidence.verifier import verify_evidence
 
 
 def prepare_evidence(tmp_path):
@@ -27,7 +27,7 @@ def prepare_evidence(tmp_path):
 
 def test_evidence_acquisition(tmp_path):
 
-    record, metadata, storage = prepare_evidence(tmp_path)
+    record, metadata, _storage = prepare_evidence(tmp_path)
 
     assert record.integrity_verified is True
     assert metadata.exists()
